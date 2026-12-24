@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+data/.vault_fernet.key
+data/vault_encrypted/
+data/live_cache/

@@ -1,0 +1,939 @@
+{
+  "description": "Authorized synthetic dataset for CS426 Assignment 3 (SecureDigitalWallet)",
+  "total_candidates": 100,
+  "per_category": 25,
+  "queries": {
+    "subject": {
+      "path": "queries/query_subject.jpg",
+      "sha256": "288c6b96588eea1849383df2c2de83aceb80751966be0c421f131b64109176ff",
+      "phash": "a99ee025c29fd227"
+    },
+    "no_match": {
+      "path": "queries/query_no_match.jpg",
+      "sha256": "9bf54e20ee19d17debcc3eff80a62ccf376a03f1ab2c17f2ba6ddd3dc54c423e",
+      "phash": "ca8dc9528dbc634b"
+    },
+    "corrupted": {
+      "path": "queries/query_corrupted.jpg"
+    }
+  },
+  "candidates": [
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0001",
+      "source_url": "https://sim.surface-web.authorized.local/gallery/post-1001",
+      "public_post_ref": "sw-post-1001",
+      "relative_path": "surface_web/sw_001_exact_match.jpg",
+      "ground_truth": "exact_match_genuine"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0001",
+      "source_url": "https://sim.social-media.authorized.local/u/mock_acct/status/88412",
+      "public_post_ref": "sm-status-88412",
+      "relative_path": "social_media/sm_001_near_match_edited.jpg",
+      "ground_truth": "near_match_edited"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0001",
+      "source_url": "https://sim.deep-web.authorized.local/repo/archive-774/item-01",
+      "public_post_ref": "dw-repo-774-01",
+      "relative_path": "deep_web/dw_001_manipulated_gps.jpg",
+      "ground_truth": "near_match_manipulated_gps"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0001",
+      "source_url": "http://sim-tor-threatintel.onion.authorized.local/leak/bundle-91",
+      "public_post_ref": "dk-threat-bundle-91",
+      "relative_path": "dark_web/dk_001_missing_exif.jpg",
+      "ground_truth": "near_match_missing_exif"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0002",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0002",
+      "public_post_ref": "sw-ref-0002",
+      "relative_path": "surface_web/sw_002_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0003",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0003",
+      "public_post_ref": "sw-ref-0003",
+      "relative_path": "surface_web/sw_003_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0004",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0004",
+      "public_post_ref": "sw-ref-0004",
+      "relative_path": "surface_web/sw_004_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0005",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0005",
+      "public_post_ref": "sw-ref-0005",
+      "relative_path": "surface_web/sw_005_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0006",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0006",
+      "public_post_ref": "sw-ref-0006",
+      "relative_path": "surface_web/sw_006_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0007",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0007",
+      "public_post_ref": "sw-ref-0007",
+      "relative_path": "surface_web/sw_007_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0008",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0008",
+      "public_post_ref": "sw-ref-0008",
+      "relative_path": "surface_web/sw_008_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0009",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0009",
+      "public_post_ref": "sw-ref-0009",
+      "relative_path": "surface_web/sw_009_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0010",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0010",
+      "public_post_ref": "sw-ref-0010",
+      "relative_path": "surface_web/sw_010_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0011",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0011",
+      "public_post_ref": "sw-ref-0011",
+      "relative_path": "surface_web/sw_011_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0012",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0012",
+      "public_post_ref": "sw-ref-0012",
+      "relative_path": "surface_web/sw_012_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0013",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0013",
+      "public_post_ref": "sw-ref-0013",
+      "relative_path": "surface_web/sw_013_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0014",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0014",
+      "public_post_ref": "sw-ref-0014",
+      "relative_path": "surface_web/sw_014_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0015",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0015",
+      "public_post_ref": "sw-ref-0015",
+      "relative_path": "surface_web/sw_015_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0016",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0016",
+      "public_post_ref": "sw-ref-0016",
+      "relative_path": "surface_web/sw_016_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0017",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0017",
+      "public_post_ref": "sw-ref-0017",
+      "relative_path": "surface_web/sw_017_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0018",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0018",
+      "public_post_ref": "sw-ref-0018",
+      "relative_path": "surface_web/sw_018_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0019",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0019",
+      "public_post_ref": "sw-ref-0019",
+      "relative_path": "surface_web/sw_019_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0020",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0020",
+      "public_post_ref": "sw-ref-0020",
+      "relative_path": "surface_web/sw_020_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0021",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0021",
+      "public_post_ref": "sw-ref-0021",
+      "relative_path": "surface_web/sw_021_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0022",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0022",
+      "public_post_ref": "sw-ref-0022",
+      "relative_path": "surface_web/sw_022_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0023",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0023",
+      "public_post_ref": "sw-ref-0023",
+      "relative_path": "surface_web/sw_023_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0024",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0024",
+      "public_post_ref": "sw-ref-0024",
+      "relative_path": "surface_web/sw_024_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "surface_web",
+      "dataset_id": "SW-0025",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0025",
+      "public_post_ref": "sw-ref-0025",
+      "relative_path": "surface_web/sw_025_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0002",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0002",
+      "public_post_ref": "sm-ref-0002",
+      "relative_path": "social_media/sm_002_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0003",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0003",
+      "public_post_ref": "sm-ref-0003",
+      "relative_path": "social_media/sm_003_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0004",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0004",
+      "public_post_ref": "sm-ref-0004",
+      "relative_path": "social_media/sm_004_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0005",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0005",
+      "public_post_ref": "sm-ref-0005",
+      "relative_path": "social_media/sm_005_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0006",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0006",
+      "public_post_ref": "sm-ref-0006",
+      "relative_path": "social_media/sm_006_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0007",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0007",
+      "public_post_ref": "sm-ref-0007",
+      "relative_path": "social_media/sm_007_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0008",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0008",
+      "public_post_ref": "sm-ref-0008",
+      "relative_path": "social_media/sm_008_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0009",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0009",
+      "public_post_ref": "sm-ref-0009",
+      "relative_path": "social_media/sm_009_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0010",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0010",
+      "public_post_ref": "sm-ref-0010",
+      "relative_path": "social_media/sm_010_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0011",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0011",
+      "public_post_ref": "sm-ref-0011",
+      "relative_path": "social_media/sm_011_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0012",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0012",
+      "public_post_ref": "sm-ref-0012",
+      "relative_path": "social_media/sm_012_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0013",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0013",
+      "public_post_ref": "sm-ref-0013",
+      "relative_path": "social_media/sm_013_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0014",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0014",
+      "public_post_ref": "sm-ref-0014",
+      "relative_path": "social_media/sm_014_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0015",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0015",
+      "public_post_ref": "sm-ref-0015",
+      "relative_path": "social_media/sm_015_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0016",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0016",
+      "public_post_ref": "sm-ref-0016",
+      "relative_path": "social_media/sm_016_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0017",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0017",
+      "public_post_ref": "sm-ref-0017",
+      "relative_path": "social_media/sm_017_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0018",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0018",
+      "public_post_ref": "sm-ref-0018",
+      "relative_path": "social_media/sm_018_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0019",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0019",
+      "public_post_ref": "sm-ref-0019",
+      "relative_path": "social_media/sm_019_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0020",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0020",
+      "public_post_ref": "sm-ref-0020",
+      "relative_path": "social_media/sm_020_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0021",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0021",
+      "public_post_ref": "sm-ref-0021",
+      "relative_path": "social_media/sm_021_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0022",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0022",
+      "public_post_ref": "sm-ref-0022",
+      "relative_path": "social_media/sm_022_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0023",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0023",
+      "public_post_ref": "sm-ref-0023",
+      "relative_path": "social_media/sm_023_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0024",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0024",
+      "public_post_ref": "sm-ref-0024",
+      "relative_path": "social_media/sm_024_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "social_media",
+      "dataset_id": "SM-0025",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0025",
+      "public_post_ref": "sm-ref-0025",
+      "relative_path": "social_media/sm_025_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0002",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0002",
+      "public_post_ref": "dw-ref-0002",
+      "relative_path": "deep_web/dw_002_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0003",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0003",
+      "public_post_ref": "dw-ref-0003",
+      "relative_path": "deep_web/dw_003_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0004",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0004",
+      "public_post_ref": "dw-ref-0004",
+      "relative_path": "deep_web/dw_004_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0005",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0005",
+      "public_post_ref": "dw-ref-0005",
+      "relative_path": "deep_web/dw_005_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0006",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0006",
+      "public_post_ref": "dw-ref-0006",
+      "relative_path": "deep_web/dw_006_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0007",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0007",
+      "public_post_ref": "dw-ref-0007",
+      "relative_path": "deep_web/dw_007_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0008",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0008",
+      "public_post_ref": "dw-ref-0008",
+      "relative_path": "deep_web/dw_008_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0009",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0009",
+      "public_post_ref": "dw-ref-0009",
+      "relative_path": "deep_web/dw_009_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0010",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0010",
+      "public_post_ref": "dw-ref-0010",
+      "relative_path": "deep_web/dw_010_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0011",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0011",
+      "public_post_ref": "dw-ref-0011",
+      "relative_path": "deep_web/dw_011_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0012",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0012",
+      "public_post_ref": "dw-ref-0012",
+      "relative_path": "deep_web/dw_012_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0013",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0013",
+      "public_post_ref": "dw-ref-0013",
+      "relative_path": "deep_web/dw_013_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0014",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0014",
+      "public_post_ref": "dw-ref-0014",
+      "relative_path": "deep_web/dw_014_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0015",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0015",
+      "public_post_ref": "dw-ref-0015",
+      "relative_path": "deep_web/dw_015_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0016",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0016",
+      "public_post_ref": "dw-ref-0016",
+      "relative_path": "deep_web/dw_016_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0017",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0017",
+      "public_post_ref": "dw-ref-0017",
+      "relative_path": "deep_web/dw_017_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0018",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0018",
+      "public_post_ref": "dw-ref-0018",
+      "relative_path": "deep_web/dw_018_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0019",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0019",
+      "public_post_ref": "dw-ref-0019",
+      "relative_path": "deep_web/dw_019_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0020",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0020",
+      "public_post_ref": "dw-ref-0020",
+      "relative_path": "deep_web/dw_020_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0021",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0021",
+      "public_post_ref": "dw-ref-0021",
+      "relative_path": "deep_web/dw_021_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0022",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0022",
+      "public_post_ref": "dw-ref-0022",
+      "relative_path": "deep_web/dw_022_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0023",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0023",
+      "public_post_ref": "dw-ref-0023",
+      "relative_path": "deep_web/dw_023_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0024",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0024",
+      "public_post_ref": "dw-ref-0024",
+      "relative_path": "deep_web/dw_024_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "deep_web",
+      "dataset_id": "DW-0025",
+      "source_url": "https://sim.deep-web.authorized.local/item/dw-0025",
+      "public_post_ref": "dw-ref-0025",
+      "relative_path": "deep_web/dw_025_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0002",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0002",
+      "public_post_ref": "dk-ref-0002",
+      "relative_path": "dark_web/dk_002_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0003",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0003",
+      "public_post_ref": "dk-ref-0003",
+      "relative_path": "dark_web/dk_003_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0004",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0004",
+      "public_post_ref": "dk-ref-0004",
+      "relative_path": "dark_web/dk_004_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0005",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0005",
+      "public_post_ref": "dk-ref-0005",
+      "relative_path": "dark_web/dk_005_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0006",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0006",
+      "public_post_ref": "dk-ref-0006",
+      "relative_path": "dark_web/dk_006_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0007",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0007",
+      "public_post_ref": "dk-ref-0007",
+      "relative_path": "dark_web/dk_007_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0008",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0008",
+      "public_post_ref": "dk-ref-0008",
+      "relative_path": "dark_web/dk_008_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0009",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0009",
+      "public_post_ref": "dk-ref-0009",
+      "relative_path": "dark_web/dk_009_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0010",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0010",
+      "public_post_ref": "dk-ref-0010",
+      "relative_path": "dark_web/dk_010_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0011",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0011",
+      "public_post_ref": "dk-ref-0011",
+      "relative_path": "dark_web/dk_011_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0012",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0012",
+      "public_post_ref": "dk-ref-0012",
+      "relative_path": "dark_web/dk_012_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0013",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0013",
+      "public_post_ref": "dk-ref-0013",
+      "relative_path": "dark_web/dk_013_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0014",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0014",
+      "public_post_ref": "dk-ref-0014",
+      "relative_path": "dark_web/dk_014_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0015",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0015",
+      "public_post_ref": "dk-ref-0015",
+      "relative_path": "dark_web/dk_015_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0016",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0016",
+      "public_post_ref": "dk-ref-0016",
+      "relative_path": "dark_web/dk_016_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0017",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0017",
+      "public_post_ref": "dk-ref-0017",
+      "relative_path": "dark_web/dk_017_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0018",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0018",
+      "public_post_ref": "dk-ref-0018",
+      "relative_path": "dark_web/dk_018_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0019",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0019",
+      "public_post_ref": "dk-ref-0019",
+      "relative_path": "dark_web/dk_019_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0020",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0020",
+      "public_post_ref": "dk-ref-0020",
+      "relative_path": "dark_web/dk_020_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0021",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0021",
+      "public_post_ref": "dk-ref-0021",
+      "relative_path": "dark_web/dk_021_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0022",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0022",
+      "public_post_ref": "dk-ref-0022",
+      "relative_path": "dark_web/dk_022_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0023",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0023",
+      "public_post_ref": "dk-ref-0023",
+      "relative_path": "dark_web/dk_023_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0024",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0024",
+      "public_post_ref": "dk-ref-0024",
+      "relative_path": "dark_web/dk_024_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "source_category": "dark_web",
+      "dataset_id": "DK-0025",
+      "source_url": "https://sim.dark-web.authorized.local/item/dk-0025",
+      "public_post_ref": "dk-ref-0025",
+      "relative_path": "dark_web/dk_025_unrelated.jpg",
+      "ground_truth": "unrelated"
+    },
+    {
+      "dataset_id": "VIVA-SW-EXACT",
+      "source_category": "surface_web",
+      "source_url": "https://www.rawpixel.com/image/6111447/photo-image-public-domain-vintage-person",
+      "public_post_ref": "Albert Einstein (exact copy)",
+      "relative_path": "surface_web/viva_viva_einstein_exact.jpg",
+      "ground_truth": "exact_match_genuine",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-SM-EDIT",
+      "source_category": "social_media",
+      "source_url": "https://sim.social-media.authorized.local/u/viva_demo/viva_einstein",
+      "public_post_ref": "Albert Einstein (re-encoded social post, EXIF stripped)",
+      "relative_path": "social_media/viva_viva_einstein_reencoded.jpg",
+      "ground_truth": "near_match_edited",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-DW-GPS",
+      "source_category": "deep_web",
+      "source_url": "https://sim.deep-web.authorized.local/archive/viva-viva_einstein",
+      "public_post_ref": "Albert Einstein (edited archive copy with mock GPS)",
+      "relative_path": "deep_web/viva_viva_einstein_photoshop_gps.jpg",
+      "ground_truth": "near_match_manipulated_gps",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-DK-LEAK",
+      "source_category": "dark_web",
+      "source_url": "http://sim-tor-threatintel.onion.authorized.local/leak/viva_einstein",
+      "public_post_ref": "Albert Einstein (simulated leak artifact)",
+      "relative_path": "dark_web/viva_viva_einstein_sim_leak.jpg",
+      "ground_truth": "near_match_missing_exif",
+      "provenance": "simulated_threat_intel"
+    },
+    {
+      "dataset_id": "VIVA-SU-01",
+      "source_category": "surface_web",
+      "source_url": "https://www.flickr.com/photos/21139028@N07/8710094055",
+      "public_post_ref": "Marie Curie (public-domain distractor)",
+      "relative_path": "surface_web/viva_viva_curie.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-SO-02",
+      "source_category": "social_media",
+      "source_url": "https://www.flickr.com/photos/89375428@N00/485631817",
+      "public_post_ref": "Nikola Tesla (public-domain distractor)",
+      "relative_path": "social_media/viva_viva_tesla.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-DE-03",
+      "source_category": "deep_web",
+      "source_url": "https://www.rawpixel.com/image/10192382/vector-person-cartoon-logo",
+      "public_post_ref": "Ada Lovelace (public-domain distractor)",
+      "relative_path": "deep_web/viva_viva_lovelace.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-DA-04",
+      "source_category": "dark_web",
+      "source_url": "https://www.flickr.com/photos/40632439@N00/54146405162",
+      "public_post_ref": "Alan Turing (public-domain distractor)",
+      "relative_path": "dark_web/viva_viva_turing.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "simulated_threat_intel"
+    },
+    {
+      "dataset_id": "VIVA-SU-05",
+      "source_category": "surface_web",
+      "source_url": "https://www.flickr.com/photos/153584064@N07/46201692982",
+      "public_post_ref": "Abraham Lincoln (public-domain distractor)",
+      "relative_path": "surface_web/viva_viva_lincoln.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-SO-06",
+      "source_category": "social_media",
+      "source_url": "https://www.flickr.com/photos/70323761@N00/6846746566",
+      "public_post_ref": "Frida Kahlo (public-domain distractor)",
+      "relative_path": "social_media/viva_viva_kahlo.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-DE-07",
+      "source_category": "deep_web",
+      "source_url": "https://wellcomecollection.org/works/gshfcmku",
+      "public_post_ref": "Charles Darwin (public-domain distractor)",
+      "relative_path": "deep_web/viva_viva_darwin.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "authorized_dataset"
+    },
+    {
+      "dataset_id": "VIVA-DA-08",
+      "source_category": "dark_web",
+      "source_url": "https://www.flickr.com/photos/41000732@N04/12697557435",
+      "public_post_ref": "Mahatma Gandhi (public-domain distractor)",
+      "relative_path": "dark_web/viva_viva_gandhi.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "simulated_threat_intel"
+    },
+    {
+      "dataset_id": "VIVA-SU-09",
+      "source_category": "surface_web",
+      "source_url": "https://www.flickr.com/photos/41896800@N02/4084103841",
+      "public_post_ref": "Nelson Mandela (public-domain distractor)",
+      "relative_path": "surface_web/viva_viva_mandela.jpg",
+      "ground_truth": "unrelated",
+      "provenance": "authorized_dataset"
+    }
+  ]
+}

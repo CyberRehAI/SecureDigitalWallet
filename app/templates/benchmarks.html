@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Benchmarks — SecureDigitalWallet{% endblock %}
+{% block content %}
+<a href="/" class="breadcrumb">&larr; Vault</a>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Parallel &amp; GPU Benchmarks</h1>
+    <p class="page-subtitle">Measured speedup as MPI worker processes increase, plus NVIDIA CUDA vs. CPU deepfake latency.</p>
+  </div>
+  <a class="btn sm" href="/">Run a scan &rarr;</a>
+</div>
+
+<!-- MPI SCALING SECTION -->
+<div class="scale-card">
+  <div class="section-head" style="margin-bottom:6px;">
+    <h2 class="section-title">1. MPI Worker Scaling</h2>
+    <span class="cat-chip surface_web">mpi4py &middot; 100 images</span>
+  </div>
+  <p class="caption" style="margin:0 0 14px;">
+    Adding workers splits image hashing and matching across processes so scans finish faster. Going from <strong>1 to 2 ranks</strong> yields a <strong>1.62&times; speedup</strong> (80.9% efficiency). At 4 ranks on this small 100-image batch, process communication overhead slightly offsets the extra parallelism (1.43&times;).
+  </p>
+
+  {% if mpi_rows %}
+  {% for r in mpi_rows %}
+  <div class="scale-row">
+    <span class="mono"><strong>{{ r.ranks }} rank{% if r.ranks != 1 %}s{% endif %}</strong></span>
+    <div class="scale-track">
+      <div class="scale-bar r{{ r.ranks }}" style="width: {{ r.bar_pct }}%;"></div>
+    </div>
+    <span class="mono muted" style="text-align:right;">{{ '%.3f'|format(r.wall_s) }}s &middot; <strong>{{ r.speedup }}&times;</strong> ({{ r.efficiency }}%)</span>
+  </div>
+  {% endfor %}
+
+  <div class="table-wrap" style="margin-top:16px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Workers</th>
+          <th>Items / Rank</th>
+          <th>Median Wall (s)</th>
+          <th>Max Compute (s)</th>
+          <th>Overhead (s)</th>
+          <th>Speedup</th>
+          <th>Efficiency</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in mpi_rows %}
+        <tr>
+          <td class="mono"><strong>{{ r.ranks }}</strong></td>
+          <td class="mono muted">{{ r.per_rank }}</td>
+          <td class="mono">{{ '%.4f'|format(r.wall_s) }}</td>
+          <td class="mono muted">{{ '%.4f'|format(r.compute_s) }}</td>
+          <td class="mono muted">{{ '%.4f'|format(r.comm_s) }}</td>
+          <td class="mono" style="color:var(--accent);"><strong>{{ r.speedup }}&times;</strong></td>
+          <td class="mono">{{ r.efficiency }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No <code>results/mpi_benchmark.csv</code> found yet.</p>
+  {% endif %}
+
+  {% if has_mpi_plot %}
+  <div class="plot-frame">
+    <img src="/benchmark-plots/mpi_scaling.png" alt="MPI distributed search scaling chart" />
+  </div>
+  {% endif %}
+</div>
+
+<!-- CUDA GPU VS CPU SECTION -->
+<div class="scale-card">
+  <div class="section-head" style="margin-bottom:6px;">
+    <h2 class="section-title">2. CUDA GPU vs. CPU Deepfake Inference</h2>
+    <span class="cat-chip deep_web">NVIDIA Tesla T4 &middot; Numba + PyTorch</span>
+  </div>
+
+  {% if cuda_summary %}
+  <div class="scale-row" style="margin-top:12px;">
+    <span class="mono"><strong>CPU Avg</strong></span>
+    <div class="scale-track"><div class="scale-bar r1" style="width:100%;"></div></div>
+    <span class="mono muted" style="text-align:right;">{{ cuda_summary.avg_cpu_ms }} ms / image</span>
+  </div>
+  <div class="scale-row">
+    <span class="mono"><strong>CUDA T4</strong></span>
+    <div class="scale-track"><div class="scale-bar gpu" style="width:{{ cuda_summary.gpu_bar_pct }}%;"></div></div>
+    <span class="mono" style="text-align:right; color:var(--amber);"><strong>{{ cuda_summary.avg_gpu_ms }} ms</strong> ({{ cuda_summary.avg_speedup }}&times; faster)</span>
+  </div>
+
+  <div class="table-wrap" style="margin-top:16px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Test Image</th>
+          <th>CPU Total (ms)</th>
+          <th>GPU Kernel+Xfer (ms)</th>
+          <th>GPU ViT (ms)</th>
+          <th>GPU Total (ms)</th>
+          <th>Speedup</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in cuda_rows %}
+        <tr>
+          <td class="mono">{{ c.image }}</td>
+          <td class="mono muted">{{ c.cpu_ms }}</td>
+          <td class="mono muted">{{ c.gpu_pre_ms }}</td>
+          <td class="mono muted">{{ c.gpu_inf_ms }}</td>
+          <td class="mono">{{ c.gpu_total_ms }}</td>
+          <td class="mono" style="color:var(--amber);"><strong>{{ c.speedup }}&times;</strong></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No <code>results/cuda_benchmark.csv</code> found yet.</p>
+  {% endif %}
+
+  {% if has_cuda_plot %}
+  <div class="plot-frame">
+    <img src="/benchmark-plots/cuda_speedup.png" alt="CUDA vs CPU speedup chart" />
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

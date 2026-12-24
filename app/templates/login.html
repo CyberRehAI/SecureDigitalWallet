@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Sign In — SecureDigitalWallet{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1 class="page-title" style="font-size:32px; margin-bottom:4px;">SecureDigitalWallet</h1>
+    <p class="page-subtitle" style="margin-bottom:24px;">Encrypted media vault &amp; forensic screening</p>
+
+    {% if error %}<div class="notice err"><span>{{ error }}</span></div>{% endif %}
+    {% if info %}<div class="notice ok"><span>{{ info }}</span></div>{% endif %}
+
+    <div class="tabs-underline" role="tablist" style="gap:20px; margin-bottom:18px;">
+      <button type="button" class="tab-u active" id="tab-signin" onclick="switchAuthTab('signin')">Sign in</button>
+      <button type="button" class="tab-u" id="tab-register" onclick="switchAuthTab('register')">Create account</button>
+    </div>
+
+    <div id="pane-signin">
+      <form method="post" action="/login">
+        <label class="field-label" for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required />
+        <label class="field-label" for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <div style="margin-top:20px;">
+          <button class="btn full" type="submit">Sign in to vault</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="pane-register" class="hidden">
+      <form method="post" action="/register">
+        <label class="field-label" for="r_user">Username (3+ characters)</label>
+        <input id="r_user" name="username" type="text" minlength="3" autocomplete="username" placeholder="investigator_02" required />
+        <label class="field-label" for="r_pass">Password (6+ characters)</label>
+        <input id="r_pass" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Minimum 6 characters" required />
+        <div style="margin-top:20px;">
+          <button class="btn full" type="submit">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchAuthTab(mode) {
+  const isSign = mode === 'signin';
+  document.getElementById('tab-signin').classList.toggle('active', isSign);
+  document.getElementById('tab-register').classList.toggle('active', !isSign);
+  document.getElementById('pane-signin').classList.toggle('hidden', !isSign);
+  document.getElementById('pane-register').classList.toggle('hidden', isSign);
+}
+</script>
+{% endblock %}

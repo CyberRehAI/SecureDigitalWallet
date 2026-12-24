@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Audit Integrity — SecureDigitalWallet{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Audit Integrity</h1>
+    <p class="page-subtitle">SHA-256 hash-chained log verifying that stored vault records have not been altered.</p>
+  </div>
+  <div style="display:flex; gap:14px; align-items:center;">
+    <a class="text-btn muted-btn" href="/audit">Re-verify</a>
+    <a class="btn sm" href="/audit?run_demo=1">Run tamper demo</a>
+  </div>
+</div>
+
+<!-- QUIET VERIFICATION LINE -->
+{% if verification.valid %}
+<div class="status-line">
+  <span class="signal ok"><span class="dot ok"></span>Chain intact</span>
+  <span class="status-item"><strong>{{ verification.total_records }}</strong> records verified</span>
+  <span class="status-item muted mono">{{ verification.verified_at_utc }}</span>
+</div>
+{% else %}
+<div class="notice err">
+  <span><strong>Tampering detected:</strong> {{ verification.tampered_count }} record(s) failed SHA-256 chain verification.</span>
+</div>
+{% endif %}
+
+{% if tamper_demo %}
+<div class="tamper-grid">
+  <div>
+    <div class="caption" style="text-transform:uppercase; letter-spacing:0.05em; font-weight:600;">Before tampering</div>
+    <div class="signal ok" style="margin:4px 0 8px;"><span class="dot ok"></span>Valid ({{ tamper_demo.before_tamper.total_records }} records)</div>
+    <div class="muted">Row #{{ tamper_demo.tampered_row_id }} original payload</div>
+    <code style="word-break:break-all;">{{ tamper_demo.original_details }}</code>
+  </div>
+  <div>
+    <div class="caption" style="text-transform:uppercase; letter-spacing:0.05em; font-weight:600; color:var(--err);">After simulated SQL edit</div>
+    <div class="signal err" style="margin:4px 0 8px;"><span class="dot err"></span>Caught ({{ tamper_demo.after_tamper.tampered_count }} broken link(s))</div>
+    <div class="muted">Injected payload on isolated copy</div>
+    <code style="word-break:break-all; color:var(--err);">{{ tamper_demo.injected_details }}</code>
+  </div>
+</div>
+<p class="caption" style="margin:0 0 24px;">Executed on a temporary copy of <code>wallet.db</code>; live records were not modified.</p>
+{% endif %}
+
+<div class="section-head">
+  <h2 class="section-title">Log Entries <span class="tab-count">{{ logs|length }}</span></h2>
+  <input type="text" id="audit-search" placeholder="Filter by action or actor..." oninput="filterAuditRows(this.value)" style="max-width:240px; padding:6px 10px; font-size:12.5px;" />
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>UTC</th>
+        <th>Actor</th>
+        <th>Event</th>
+        <th>Hash link (prev &rarr; curr)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+      <tr class="audit-row">
+        <td class="muted mono">{{ log.id }}</td>
+        <td class="muted mono" style="white-space:nowrap;">{{ log.timestamp_utc }}</td>
+        <td>{{ log.actor }}</td>
+        <td>
+          <span>{{ log.action }}</span>
+          {% if log.details_json and log.details_json != '{}' %}
+          <details class="row-more" style="margin-top:2px;">
+            <summary>Payload &#9662;</summary>
+            <div class="row-more-body"><code style="word-break:break-all;">{{ log.details_json }}</code></div>
+          </details>
+          {% endif %}
+        </td>
+        <td class="mono muted" style="white-space:nowrap;" title="Prev: {{ log.prev_hash }} | Curr: {{ log.curr_hash }}">
+          {{ log.prev_hash[:8] }} &rarr; {{ log.curr_hash[:8] }}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+function filterAuditRows(q) {
+  const term = q.trim().toLowerCase();
+  document.querySelectorAll('.audit-row').forEach(row => {
+    row.classList.toggle('hidden', term && !row.textContent.toLowerCase().includes(term));
+  });
+}
+</script>
+{% endblock %}

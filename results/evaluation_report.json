@@ -1,0 +1,110 @@
+{
+  "general_scan_matrix": {
+    "total_candidates": 100,
+    "matches_found": 10,
+    "true_positives": 4,
+    "false_positives": 6,
+    "false_negatives": 0,
+    "matched_categories": [
+      "surface_web",
+      "deep_web",
+      "dark_web",
+      "social_media",
+      "dark_web",
+      "dark_web",
+      "social_media",
+      "social_media",
+      "surface_web",
+      "surface_web"
+    ],
+    "similarities": [
+      {
+        "id": "SW-0001",
+        "type": "exact_sha256",
+        "sim": 100.0
+      },
+      {
+        "id": "DW-0001",
+        "type": "perceptual_phash",
+        "sim": 96.88
+      },
+      {
+        "id": "DK-0001",
+        "type": "perceptual_phash",
+        "sim": 93.75
+      },
+      {
+        "id": "SM-0001",
+        "type": "perceptual_phash",
+        "sim": 93.75
+      },
+      {
+        "id": "DK-0013",
+        "type": "perceptual_phash",
+        "sim": 65.62
+      },
+      {
+        "id": "DK-0025",
+        "type": "perceptual_phash",
+        "sim": 65.62
+      },
+      {
+        "id": "SM-0005",
+        "type": "perceptual_phash",
+        "sim": 62.5
+      },
+      {
+        "id": "SM-0019",
+        "type": "perceptual_phash",
+        "sim": 62.5
+      },
+      {
+        "id": "SW-0015",
+        "type": "perceptual_phash",
+        "sim": 62.5
+      },
+      {
+        "id": "SW-0017",
+        "type": "perceptual_phash",
+        "sim": 62.5
+      }
+    ]
+  },
+  "custom_scan_unavailable_test": {
+    "selected_sources": [
+      "surface_web",
+      "social_media",
+      "dark_web"
+    ],
+    "unavailable_sources": [
+      "dark_web"
+    ],
+    "active_sources": [
+      "surface_web",
+      "social_media"
+    ],
+    "matches_found": 6,
+    "restricted_correctly": true
+  },
+  "no_match_query_test": {
+    "matches_found": 6,
+    "passed": false
+  },
+  "metadata_forensics_tests": {
+    "missing_exif_flagged": true,
+    "gps_redacted_by_default": true,
+    "gps_visible_when_authorized": true,
+    "editing_software_flagged": true
+  },
+  "corrupted_image_test": {
+    "status": "error",
+    "label": "CORRUPTED_IMAGE",
+    "passed": true
+  },
+  "audit_tamper_detection": {
+    "before_valid": true,
+    "after_valid": false,
+    "tampered_row_id": 2,
+    "detection_proven": true
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "mpi_executed": true,
+  "mpi_ranks": 4,
+  "mode": "custom",
+  "selected_sources": [
+    "surface_web",
+    "social_media",
+    "dark_web"
+  ],
+  "unavailable_sources": [
+    "dark_web"
+  ],
+  "active_sources": [
+    "surface_web",
+    "social_media"
+  ],
+  "query_path": "data/authorized_dataset/queries/query_subject.jpg",
+  "query_sha256": "82627571d6c726ebb9347064eea24e0454726d88a9a2e1f61345fbd1cc160d26",
+  "query_phash": "a99ee025c29fd227",
+  "threshold_percent": 60.0,
+  "total_candidates_scanned": 50,
+  "matches_found": 6,
+  "matches": [
+    {
+      "source_category": "surface_web",
+      "source_url": "https://sim.surface-web.authorized.local/gallery/post-1001",
+      "dataset_id": "SW-0001",
+      "public_post_ref": "sw-post-1001",
+      "candidate_path": "/content/SecureDigitalWallet/data/authorized_dataset/surface_web/sw_001_exact_match.jpg",
+      "cand_sha256": "82627571d6c726ebb9347064eea24e0454726d88a9a2e1f61345fbd1cc160d26",
+      "cand_phash": "a99ee025c29fd227",
+      "exact_match": true,
+      "hamming_distance": 0,
+      "phash_similarity": 100.0,
+      "match_type": "exact_sha256",
+      "ground_truth": "exact_match_genuine",
+      "worker_rank": 0,
+      "collected_at_utc": "2026-12-17T07:15:27Z"
+    },
+    {
+      "source_category": "social_media",
+      "source_url": "https://sim.social-media.authorized.local/u/mock_acct/status/88412",
+      "dataset_id": "SM-0001",
+      "public_post_ref": "sm-status-88412",
+      "candidate_path": "/content/SecureDigitalWallet/data/authorized_dataset/social_media/sm_001_near_match_edited.jpg",
+      "cand_sha256": "9fa1ebe037189e113b53e130d3fa831c90a4b06cb0f1b5e93c2352a15ba8e5ba",
+      "cand_phash": "a99ee025d28ff226",
+      "exact_match": false,
+      "hamming_distance": 4,
+      "phash_similarity": 93.75,
+      "match_type": "perceptual_phash",
+      "ground_truth": "near_match_edited",
+      "worker_rank": 1,
+      "collected_at_utc": "2026-12-17T07:15:27Z"
+    },
+    {
+      "source_category": "social_media",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0005",
+      "dataset_id": "SM-0005",
+      "public_post_ref": "sm-ref-0005",
+      "candidate_path": "/content/SecureDigitalWallet/data/authorized_dataset/social_media/sm_005_unrelated.jpg",
+      "cand_sha256": "1143d5e7a13238fa33f8de9ae1ec0609891229cbdd506ebf3cd5b9a2c9add961",
+      "cand_phash": "89bd5b41c2d21e1f",
+      "exact_match": false,
+      "hamming_distance": 24,
+      "phash_similarity": 62.5,
+      "match_type": "perceptual_phash",
+      "ground_truth": "unrelated",
+      "worker_rank": 1,
+      "collected_at_utc": "2026-12-17T07:15:27Z"
+    },
+    {
+      "source_category": "social_media",
+      "source_url": "https://sim.social-media.authorized.local/item/sm-0019",
+      "dataset_id": "SM-0019",
+      "public_post_ref": "sm-ref-0019",
+      "candidate_path": "/content/SecureDigitalWallet/data/authorized_dataset/social_media/sm_019_unrelated.jpg",
+      "cand_sha256": "22ca8f934372d74132eb0795138f34ccac42ac88794533ead4f2817d8645dcf0",
+      "cand_phash": "b0cfd8b48c36ea25",
+      "exact_match": false,
+      "hamming_distance": 24,
+      "phash_similarity": 62.5,
+      "match_type": "perceptual_phash",
+      "ground_truth": "unrelated",
+      "worker_rank": 3,
+      "collected_at_utc": "2026-12-17T07:15:27Z"
+    },
+    {
+      "source_category": "surface_web",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0017",
+      "dataset_id": "SW-0017",
+      "public_post_ref": "sw-ref-0017",
+      "candidate_path": "/content/SecureDigitalWallet/data/authorized_dataset/surface_web/sw_017_unrelated.jpg",
+      "cand_sha256": "813cc4d22ce3322d3c4b785849909bf88a5f43fe19c21f0e4528c405408c9869",
+      "cand_phash": "b12e609fc7933962",
+      "exact_match": false,
+      "hamming_distance": 24,
+      "phash_similarity": 62.5,
+      "match_type": "perceptual_phash",
+      "ground_truth": "unrelated",
+      "worker_rank": 1,
+      "collected_at_utc": "2026-12-17T07:15:27Z"
+    },
+    {
+      "source_category": "surface_web",
+      "source_url": "https://sim.surface-web.authorized.local/item/sw-0015",
+      "dataset_id": "SW-0015",
+      "public_post_ref": "sw-ref-0015",
+      "candidate_path": "/content/SecureDigitalWallet/data/authorized_dataset/surface_web/sw_015_unrelated.jpg",
+      "cand_sha256": "e24a8a565ac8d59b6fb092731b4b9cef0d1f11f885fe1ef6817dd894a9860f14",
+      "cand_phash": "a83f10c0d23edbcb",
+      "exact_match": false,
+      "hamming_distance": 24,
+      "phash_similarity": 62.5,
+      "match_type": "perceptual_phash",
+      "ground_truth": "unrelated",
+      "worker_rank": 3,
+      "collected_at_utc": "2026-12-17T07:15:27Z"
+    }
+  ],
+  "errors_count": 0,
+  "wall_time_s": 0.235855,
+  "scatter_bcast_s": 0.006543,
+  "gather_s": 0.027811,
+  "max_worker_compute_s": 0.191482,
+  "comm_and_overhead_s": 0.044373,
+  "rank_telemetry": [
+    {
+      "rank": 0,
+      "processed_count": 13,
+      "matched_count": 1,
+      "compute_time_s": 0.162284
+    },
+    {
+      "rank": 1,
+      "processed_count": 13,
+      "matched_count": 3,
+      "compute_time_s": 0.123678
+    },
+    {
+      "rank": 2,
+      "processed_count": 12,
+      "matched_count": 0,
+      "compute_time_s": 0.159198
+    },
+    {
+      "rank": 3,
+      "processed_count": 12,
+      "matched_count": 2,
+      "compute_time_s": 0.191482
+    }
+  ],
+  "coverage_disclaimer": "COVERAGE NOTICE: Distributed search operates strictly over authorized, locally staged, and simulated datasets across the selected categories. It does not perform exhaustive live crawling of the global web or darknet.",
+  "completed_at_utc": "2026-12-17T07:15:27Z"
+}

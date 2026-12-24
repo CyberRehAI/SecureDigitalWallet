@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% block title %}Scan Results — SecureDigitalWallet{% endblock %}
+{% block content %}
+{% set friendly_sources = {
+  'surface_web': 'Website',
+  'social_media': 'Social Media',
+  'deep_web': 'Archive / Deep Web',
+  'dark_web': 'Simulated Threat Feed'
+} %}
+
+<a href="/" class="breadcrumb">&larr; Back to Scan</a>
+
+{% if msg %}<div class="notice ok"><span>{{ msg }}</span></div>{% endif %}
+{% if error %}<div class="notice err"><span>{{ error }}</span></div>{% endif %}
+{% if scan.unavailable_sources %}
+<div class="notice warn">
+  <span><strong>Note:</strong> {{ scan.unavailable_sources|join(', ') }} could not be reached during this scan. Results reflect active sources only.</span>
+</div>
+{% endif %}
+
+<!-- PLAIN-ENGLISH "BOTTOM LINE" SUMMARY BANNER -->
+<div class="summary-hero {{ plain_summary.tone }}">
+  {% if vault_img %}
+  <img class="summary-orig-thumb" src="/images/{{ vault_img.image_id }}/preview" alt="Your photo" />
+  {% endif %}
+  <div style="flex:1; min-width:220px;">
+    <div class="caption" style="text-transform:uppercase; font-weight:700; letter-spacing:0.05em;">Bottom line</div>
+    <h1 class="summary-headline">{{ plain_summary.headline }}</h1>
+    <p class="summary-detail">{{ plain_summary.detail }}</p>
+    <div class="summary-actions">
+      <a class="btn sm" href="/scans/{{ scan.scan_id }}/scammer-report.html?authorized_gps={{ 1 if authorized_gps else 0 }}" target="_blank">Print Source Report</a>
+      <a class="btn secondary sm" href="https://complaint.nccia.gov.pk" target="_blank" rel="noopener noreferrer">NCCIA complaint portal</a>
+      <a class="btn secondary sm" href="/scans/{{ scan.scan_id }}/evidence.zip?authorized_gps={{ 1 if authorized_gps else 0 }}">Download Evidence ZIP</a>
+      <a class="btn secondary sm" href="/">+ Scan Another Photo</a>
+      {% if authorized_gps %}
+      <a class="text-btn" href="/scans/{{ scan.scan_id }}?authorized_gps=0">Hide GPS</a>
+      {% else %}
+      <a class="text-btn muted-btn" href="/scans/{{ scan.scan_id }}?authorized_gps=1">Show GPS</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- TOP 3 MATCHING RESULTS -->
+{% if top_matches %}
+<div class="section-head" style="margin-bottom:12px;">
+  <h2 class="section-title">Top {{ top_matches|length }} Matching Website{% if top_matches|length != 1 %}s{% endif %}</h2>
+  <span class="caption">Your photo matched against {{ scan.summary.get('total_candidates_scanned', 0) }} candidate(s)</span>
+</div>
+
+<div class="result-cards">
+  {% for m in top_matches %}
+  {% set rep = m.uploader_report or {} %}
+  {% set df_cls = 'warn' if m.is_uncertain else ('err' if m.deepfake_label == 'LIKELY_DEEPFAKE' else 'ok') %}
+  <div class="result-card">
+    <!-- MATCH PHOTO & CLOSENESS -->
+    <div>
+      <span class="rank-badge">#{{ loop.index }}</span>
+      <img class="result-thumb" src="/matches/{{ m.match_id }}/preview" alt="Match {{ loop.index }}" loading="lazy" />
+      <div style="margin-top:7px;">
+        <span class="cat-chip {{ m.source_category }}">{{ friendly_sources.get(m.source_category, m.source_category) }}</span>
+      </div>
+      <div class="muted" style="margin-top:4px; font-weight:600; color:var(--ink-2);">
+        {% if m.exact_match %}Exact copy{% elif m.phash_similarity >= 80 %}Very similar{% else %}Partial match{% endif %}
+      </div>
+    </div>
+
+    <!-- PLAIN-ENGLISH AI EDIT CHECK -->
+    <div>
+      <div class="caption" style="text-transform:uppercase; font-weight:700; letter-spacing:0.05em;">AI-Edit Check</div>
+      <div class="df-big {{ df_cls }}">
+        {% if m.deepfake_score is not none %}{{ '%.0f'|format(m.deepfake_score) }}%{% else %}N/A{% endif %}
+      </div>
+      <div class="bar" style="width:140px; height:5px; margin:6px 0 8px;">
+        <div class="bar-fill {{ df_cls }}" style="width: {{ m.deepfake_score or 0 }}%;"></div>
+      </div>
+      <div class="signal {{ df_cls }}" style="font-weight:600;">
+        <span class="dot {{ df_cls }}"></span>
+        {% if m.is_uncertain %}Uncertain{% elif m.deepfake_label == 'LIKELY_DEEPFAKE' %}Likely AI-Edited{% else %}Likely Real Photo{% endif %}
+      </div>
+      <p class="caption" style="margin:6px 0 0;">
+        {% if m.is_uncertain %}Borderline score; compare the two photos yourself.{% elif m.deepfake_label == 'LIKELY_DEEPFAKE' %}Strong signs of manipulation; check the source below.{% else %}No strong signs of AI manipulation.{% endif %}
+      </p>
+    </div>
+
+    <!-- SCAMMER / UPLOADER REPORT -->
+    <div>
+      <div class="scammer-box">
+        <div class="scammer-title">Where It Was Found (Source / Uploader Report)</div>
+        <dl class="scammer-grid">
+          <dt>Website</dt>
+          <dd>
+            {% if rep.get('page_url', m.source_url).startswith('http') %}
+            <a href="{{ rep.get('page_url', m.source_url) }}" target="_blank" rel="noopener noreferrer"><strong>{{ rep.get('website_domain', 'Open link') }}</strong> &nearr;</a>
+            {% else %}
+            <strong>{{ rep.get('website_domain', 'unknown') }}</strong>
+            {% endif %}
+          </dd>
+          <dt>Posted by</dt>
+          <dd>{{ rep.get('uploader_identity', 'Not publicly listed on page') }}</dd>
+          <dt>Date posted</dt>
+          <dd>{{ rep.get('upload_timestamp', m.collected_at_utc) }}</dd>
+          <dt>Photo edits</dt>
+          <dd>
+            {% if rep.get('editing_software') and 'None' not in rep.get('editing_software') %}
+            Edited in {{ rep.get('editing_software') }}
+            {% else %}
+            No editing software detected
+            {% endif %}
+          </dd>
+          <dt>Location (GPS)</dt>
+          <dd>{{ rep.get('gps_status', 'No location data') }}</dd>
+        </dl>
+      </div>
+
+      <details class="row-more" style="margin-top:8px;">
+        <summary>Technical details &#9662;</summary>
+        <div class="row-more-body">
+          <div><strong>Full URL:</strong> <code>{{ m.source_url }}</code></div>
+          <div><strong>ID:</strong> <code>{{ m.dataset_id }}</code> &middot; Similarity: {{ m.phash_similarity }}%{% if m.dhash_similarity is not none %} (dHash {{ m.dhash_similarity }}%, color {{ m.color_similarity }}){% endif %}</div>
+          <div><strong>Evidence SHA-256:</strong> <code>{{ m.evidence_sha256 }}</code></div>
+          <div><strong>Detector:</strong> {{ m.model_name }} ({{ m.cuda_device }})</div>
+          {% if m.taenet and m.taenet.available and m.taenet.panel_filename %}
+          <img src="/taenet-panels/{{ m.taenet.panel_filename }}" alt="TAENet heatmap" style="max-width:100%; margin-top:8px; border-radius:6px; border:1px solid var(--rule);" />
+          {% endif %}
+        </div>
+      </details>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if extra_matches %}
+<details class="disclosure">
+  <summary>More matching websites ({{ extra_matches|length }})</summary>
+  <div class="disclosure-body">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Website</th><th>Match</th><th>AI-Edit Check</th><th>Posted by</th></tr></thead>
+        <tbody>
+          {% for m in extra_matches %}
+          {% set rep = m.uploader_report or {} %}
+          <tr>
+            <td class="mono muted">#{{ loop.index + 3 }}</td>
+            <td><a href="{{ m.source_url }}" target="_blank" rel="noopener noreferrer">{{ rep.get('website_domain', m.source_url) }}</a></td>
+            <td>{{ 'Exact copy' if m.exact_match else ('Very similar' if m.phash_similarity >= 80 else 'Partial match') }}</td>
+            <td>{{ '%.0f'|format(m.deepfake_score or 0) }}% ({{ 'AI-Edited' if m.deepfake_label == 'LIKELY_DEEPFAKE' else ('Uncertain' if m.is_uncertain else 'Real') }})</td>
+            <td class="caption">{{ rep.get('uploader_identity', 'Not listed') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+{% endif %}
+{% else %}
+<div class="empty"><strong>{{ empty_confirmed_copy }}</strong>Search covered indexed public pages only. Private accounts, DMs, and unindexed apps are not visible.</div>
+{% endif %}
+
+{% if similar_leads %}
+<div class="section-head" style="margin:18px 0 12px;">
+  <h2 class="section-title">Similar leads</h2>
+  <span class="caption">These pages were found by search but were not verified as copies of your photo.</span>
+</div>
+<div class="result-cards">
+  {% for m in similar_leads %}
+  {% set rep = m.uploader_report or {} %}
+  <div class="result-card">
+    <div>
+      <img class="result-thumb" src="/matches/{{ m.match_id }}/preview" alt="Similar lead {{ loop.index }}" loading="lazy" />
+      <div style="margin-top:7px;">
+        <span class="cat-chip {{ m.source_category }}">{{ friendly_sources.get(m.source_category, m.source_category) }}</span>
+      </div>
+      <div class="muted" style="margin-top:4px; font-weight:600; color:var(--ink-2);">Unconfirmed similar lead</div>
+    </div>
+    <div>
+      <div class="caption" style="text-transform:uppercase; font-weight:700; letter-spacing:0.05em;">AI-Edit Check</div>
+      <p class="caption" style="margin:6px 0 0;">Not scored as proof. This image is not confirmed as your photo.</p>
+    </div>
+    <div>
+      <div class="scammer-box">
+        <div class="scammer-title">Public page signals</div>
+        <dl class="scammer-grid">
+          <dt>Website</dt>
+          <dd>
+            {% if m.source_url.startswith('http') %}
+            <a href="{{ m.source_url }}" target="_blank" rel="noopener noreferrer"><strong>{{ rep.get('website_domain', 'Open link') }}</strong> &nearr;</a>
+            {% else %}
+            <strong>{{ rep.get('website_domain', 'unknown') }}</strong>
+            {% endif %}
+          </dd>
+          <dt>Posted by</dt>
+          <dd>{{ rep.get('uploader_identity', 'Not publicly listed on page') }}</dd>
+          <dt>Similarity</dt>
+          <dd>{{ m.phash_similarity }}%</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- TAKEDOWN PACKET & DISCLAIMERS -->
+<div style="margin-top:18px;">
+  <p class="caption" style="margin:0 0 10px;">
+    Report a public post on the platform that hosts it, or file yourself at
+    <a href="https://complaint.nccia.gov.pk" target="_blank" rel="noopener noreferrer">complaint.nccia.gov.pk</a>
+    or helpline 1799. This app does not submit complaints.
+  </p>
+  <details class="disclosure" {% if nccia_reports or error %}open{% endif %}>
+    <summary>Prepare Cybercrime &amp; Takedown Complaint Packet</summary>
+    <div class="disclosure-body action-surface">
+      <p class="caption" style="margin:0 0 12px;">{{ nccia_disclaimer }}</p>
+      <form method="post" action="/scans/{{ scan.scan_id }}/report-nccia">
+        <label class="field-label" for="analyst_notes">Incident notes (optional)</label>
+        <textarea id="analyst_notes" name="analyst_notes" rows="2" placeholder="Describe the offending post or request takedown..."></textarea>
+        <label class="choice" style="margin-top:10px;">
+          <input type="checkbox" name="consent_confirmed" value="yes" required />
+          <span class="caption" style="color:var(--ink-2);">I reviewed the results and authorize generating a local complaint / takedown evidence packet. I will file it myself.</span>
+        </label>
+        <div style="margin-top:12px;">
+          <button class="btn sm" type="submit">Prepare complaint packet</button>
+        </div>
+      </form>
+    </div>
+  </details>
+
+  <details class="disclosure">
+    <summary>Technical notes &amp; legal disclaimers</summary>
+    <div class="disclosure-body">
+      <p class="caption" style="margin:0 0 6px;">{{ coverage_disclaimer }}</p>
+      <p class="caption" style="margin:0 0 6px;">{{ deepfake_disclaimer }}</p>
+      <p class="caption" style="margin:0;">{{ metadata_disclaimer }}</p>
+    </div>
+  </details>
+</div>
+{% endblock %}

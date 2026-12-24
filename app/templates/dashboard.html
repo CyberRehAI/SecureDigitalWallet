@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+{% block title %}Scan Photo — SecureDigitalWallet{% endblock %}
+{% block content %}
+{% set friendly_sources = {
+  'surface_web': 'Surface Web',
+  'social_media': 'Social Media',
+  'deep_web': 'Deep Web',
+  'dark_web': 'Dark Web'
+} %}
+
+<div class="page-header" style="margin-bottom:14px;">
+  <div>
+    <h1 class="page-title">Scan a Photo</h1>
+    <p class="page-subtitle">Drop a new photo or pick one from your gallery to find copies online, check for AI edits, and see who posted it.</p>
+  </div>
+</div>
+
+<!-- FRIENDLY 3-STEP STEPPER -->
+<div class="stepper" aria-label="How it works">
+  <span class="step-item active"><span class="step-dot">1</span> Choose or drop photo</span>
+  <span class="step-sep">&rarr;</span>
+  <span class="step-item"><span class="step-dot">2</span> Simple or Deep Scan</span>
+  <span class="step-sep">&rarr;</span>
+  <span class="step-item"><span class="step-dot">3</span> Plain-English report</span>
+</div>
+
+{% if msg %}
+<div class="notice ok">
+  <span>{{ msg }}</span>
+  <button type="button" class="text-btn muted-btn" onclick="this.parentElement.remove()">Dismiss</button>
+</div>
+{% endif %}
+{% if error %}
+<div class="notice err">
+  <span>{{ error }}</span>
+  <button type="button" class="text-btn muted-btn" onclick="this.parentElement.remove()">Dismiss</button>
+</div>
+{% endif %}
+
+<!-- UNIFIED 1-STEP DROP & SCAN FORM -->
+<form method="post" action="/scan" id="main-scan-form" enctype="multipart/form-data" onsubmit="return handleUnifiedSubmit()">
+  <!-- STEP 1A: DRAG & DROP NEW PHOTO (AUTO-SWITCHES TO /upload-and-scan) -->
+  <label class="field-label">1. Drop a new photo (encrypts &amp; scans in one click)</label>
+  <label class="dropzone" id="unified-dropzone" for="new_file" style="max-width:660px; padding:22px 18px; margin-bottom:12px;">
+    <input id="new_file" name="file" type="file" accept=".jpg,.jpeg,.png,.webp" onchange="handleNewFileChosen(this)" />
+    <div id="drop-empty">
+      <div class="dropzone-title">Drag &amp; drop a photo here, or click to browse</div>
+      <div class="dropzone-hint">JPEG, PNG, or WEBP up to 10 MB &bull; encrypted immediately on upload</div>
+    </div>
+    <div id="drop-preview-wrap" class="hidden" style="display:flex; align-items:center; justify-content:center; gap:14px;">
+      <img id="drop-preview-img" src="" alt="Selected preview" style="width:68px; height:68px; object-fit:cover; border-radius:7px; border:1px solid var(--rule);" />
+      <div style="text-align:left;">
+        <div class="dropzone-title" id="drop-preview-name">photo.jpg</div>
+        <div class="dropzone-hint" id="drop-preview-meta">Ready to encrypt &amp; scan</div>
+        <button type="button" class="text-btn muted-btn" style="margin-top:3px;" onclick="clearNewFile(event)">Remove</button>
+      </div>
+    </div>
+  </label>
+
+  <!-- STEP 1B: OR PICK AN EXISTING SAVED PHOTO -->
+  {% if images %}
+  <div style="margin:6px 0 4px;">
+    <span class="caption" style="font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">Or pick a saved photo:</span>
+  </div>
+  <div class="gallery-grid" role="radiogroup" aria-label="Saved photo gallery">
+    {% for img in images %}
+    <label class="gallery-tile {% if loop.first %}selected{% endif %}" id="tile-{{ img.image_id }}" onclick="selectGalleryTile('{{ img.image_id }}')">
+      <input type="radio" name="image_id" value="{{ img.image_id }}" {% if loop.first %}checked{% endif %} />
+      <img class="gallery-thumb" src="/images/{{ img.image_id }}/preview" alt="{{ img.original_filename }}" loading="lazy" />
+      <div class="gallery-name" title="{{ img.original_filename }}">{{ img.original_filename }}</div>
+      <div class="gallery-meta">{{ img.width }}&times;{{ img.height }}</div>
+    </label>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- STEP 2: SIMPLE OR DEEP SCAN -->
+  <label class="field-label">2. Choose how deep to search</label>
+  <div class="scan-mode-grid">
+    <label class="scan-mode-card selected" id="mode-card-simple">
+      <input type="radio" name="mode" value="simple" checked onchange="toggleScanMode()" />
+      <span class="scan-mode-title">Simple Scan <span class="muted" style="font-weight:500;">(Recommended)</span></span>
+      <span class="scan-mode-desc">Search the public web for exact copies and similar versions</span>
+    </label>
+    <label class="scan-mode-card" id="mode-card-deep">
+      <input type="radio" name="mode" value="deep" onchange="toggleScanMode()" />
+      <span class="scan-mode-title">Deep Scan</span>
+      <span class="scan-mode-desc">Also search a mirrored copy and a face crop when a face is found</span>
+    </label>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+    <button class="btn" id="scan-submit-btn" type="submit" {% if not images %}disabled{% endif %}>
+      {% if images %}Scan selected photo{% else %}Choose a photo to scan{% endif %}
+    </button>
+    <span class="caption">Takes about 10–25 seconds for live web results.</span>
+  </div>
+
+  <div id="scan-progress" class="notice ok hidden" style="margin-top:14px; max-width:660px;">
+    <span id="scan-progress-text">Step 1/3: Searching the web &rarr; checking for AI edits &rarr; building your report&hellip;</span>
+  </div>
+
+  <!-- ADVANCED / CS426 OPTIONS KEPT OUT OF THE WAY -->
+  <details class="disclosure" style="max-width:660px; margin-top:18px;">
+    <summary>Advanced options <span class="muted">MPI workers, test dataset, offline simulation &amp; extension</span></summary>
+    <div class="disclosure-body">
+      <label class="field-label">MPI worker ranks</label>
+      <div class="rank-pills" role="radiogroup" aria-label="MPI worker ranks">
+        <label class="rank-pill" id="rank-pill-1"><input type="radio" name="mpi_ranks" value="1" onchange="updateRankPills()" /><span>1 rank</span><span class="rank-speed">1.00&times;</span></label>
+        <label class="rank-pill selected" id="rank-pill-2"><input type="radio" name="mpi_ranks" value="2" checked onchange="updateRankPills()" /><span>2 ranks</span><span class="rank-speed">1.62&times;</span></label>
+        <label class="rank-pill" id="rank-pill-4"><input type="radio" name="mpi_ranks" value="4" onchange="updateRankPills()" /><span>4 ranks</span><span class="rank-speed">1.43&times;</span></label>
+      </div>
+      <label class="field-label" style="margin-top:14px;">CS426 benchmark scope</label>
+      <div class="inline-radios">
+        <label class="choice"><input type="radio" name="mode" value="general" onchange="toggleScanMode()" /><span>General (incl. simulated Dark Web)</span></label>
+        <label class="choice"><input type="radio" name="mode" value="custom" onchange="toggleScanMode()" /><span>Custom</span></label>
+      </div>
+      <div id="custom-sources-box" class="source-row hidden">
+        {% for key, meta in source_categories.items() %}
+        <label class="choice"><input type="checkbox" name="sources" value="{{ key }}" checked /><span>{{ friendly_sources.get(key, key) }}</span></label>
+        {% endfor %}
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <label class="field-label" for="deepfake_threshold">AI-edit alert cutoff (%)</label>
+          <input id="deepfake_threshold" name="deepfake_threshold" type="number" step="1" min="1" max="99" value="{{ default_threshold }}" />
+        </div>
+        <div>
+          <label class="field-label" for="simulate_unavailable">Simulate offline source</label>
+          <select id="simulate_unavailable" name="simulate_unavailable">
+            <option value="">None — all online</option>
+            <option value="dark_web">Dark Web offline</option>
+            <option value="deep_web">Deep Web offline</option>
+            <option value="social_media">Social Media offline</option>
+          </select>
+        </div>
+      </div>
+      <p class="caption" style="margin:12px 0 0;">
+        Engine: <strong>{{ reverse_api_mode }}</strong> &middot;
+        <a href="/benchmarks">View MPI &amp; GPU Benchmarks &rarr;</a><br/>
+        Browser extension: load <code>DigitalForensics/TAENet-Implementation/browser_extension</code> in Chrome/Edge/Opera to inspect any web photo on right-click.
+      </p>
+    </div>
+  </details>
+</form>
+
+<!-- RECENT SCANS & MY PHOTOS -->
+<section class="section" id="history">
+  <div class="tabs-underline" role="tablist">
+    <button type="button" class="tab-u active" id="hist-tab-scans" onclick="switchHistoryTab('scans')">
+      Recent Scans <span class="tab-count">{{ scans|length }}</span>
+    </button>
+    <button type="button" class="tab-u" id="hist-tab-vault" onclick="switchHistoryTab('vault')">
+      My Photos <span class="tab-count">{{ images|length }}</span>
+    </button>
+  </div>
+
+  <div id="hist-pane-scans">
+    {% if scans %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Scan</th><th>Type</th><th>Results</th><th>Time</th><th style="text-align:right;"></th></tr>
+        </thead>
+        <tbody>
+          {% for s in scans %}
+          {% set mcount = s.summary.get('matches_found', 0) %}
+          <tr>
+            <td class="mono">{{ s.scan_id }}</td>
+            <td>{{ 'Simple Scan' if s.mode == 'simple' else ('Deep Scan' if s.mode == 'deep' else s.mode|capitalize) }}</td>
+            <td>
+              <span class="signal {% if mcount > 0 %}warn{% else %}ok{% endif %}">
+                <span class="dot {% if mcount > 0 %}warn{% else %}ok{% endif %}"></span>
+                {% if mcount > 0 %}{{ mcount }} website{% if mcount != 1 %}s{% endif %} found{% else %}No matches{% endif %}
+              </span>
+            </td>
+            <td class="mono muted">{{ '%.1f'|format(s.mpi_wall_time) }}s</td>
+            <td style="text-align:right;"><a class="text-btn" href="/scans/{{ s.scan_id }}">View report &rarr;</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><strong>No scans yet</strong>Drop a photo above to run your first scan.</div>
+    {% endif %}
+  </div>
+
+  <div id="hist-pane-vault" class="hidden">
+    <div id="direct-df-result" class="notice hidden"></div>
+    {% if images %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Photo</th><th>Size</th><th>Added</th><th style="text-align:right;"></th></tr></thead>
+        <tbody>
+          {% for img in images %}
+          <tr>
+            <td><strong>{{ img.original_filename }}</strong></td>
+            <td class="muted mono">{{ img.width }}&times;{{ img.height }} &middot; {{ (img.file_size/1024)|round(0)|int }} KB</td>
+            <td class="muted mono">{{ img.uploaded_at_utc[:10] }}</td>
+            <td style="text-align:right;">
+              <div class="row-actions">
+                <button type="button" class="text-btn" onclick="runDirectDeepfakeCheck('{{ img.image_id }}', this)">Check AI edit</button>
+                <form method="post" action="/images/{{ img.image_id }}/delete" style="display:inline; margin:0;" onsubmit="return confirm('Delete {{ img.original_filename }}?');">
+                  <button class="text-btn danger" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+let hasNewFile = false;
+
+function handleNewFileChosen(input) {
+  const emptyEl = document.getElementById('drop-empty');
+  const prevWrap = document.getElementById('drop-preview-wrap');
+  const prevImg = document.getElementById('drop-preview-img');
+  const prevName = document.getElementById('drop-preview-name');
+  const prevMeta = document.getElementById('drop-preview-meta');
+  const zone = document.getElementById('unified-dropzone');
+  const btn = document.getElementById('scan-submit-btn');
+
+  if (input.files && input.files[0]) {
+    const f = input.files[0];
+    hasNewFile = true;
+    zone.classList.add('has-file');
+    emptyEl.classList.add('hidden');
+    prevWrap.classList.remove('hidden');
+    prevName.textContent = f.name;
+    prevMeta.textContent = (f.size / 1024).toFixed(0) + ' KB — will encrypt & scan now';
+    prevImg.src = URL.createObjectURL(f);
+    document.querySelectorAll('.gallery-tile').forEach(t => t.classList.remove('selected'));
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Encrypt & Scan Now';
+    }
+  }
+}
+
+function clearNewFile(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const input = document.getElementById('new_file');
+  input.value = '';
+  hasNewFile = false;
+  document.getElementById('unified-dropzone').classList.remove('has-file');
+  document.getElementById('drop-empty').classList.remove('hidden');
+  document.getElementById('drop-preview-wrap').classList.add('hidden');
+  const firstTile = document.querySelector('.gallery-tile');
+  const btn = document.getElementById('scan-submit-btn');
+  if (firstTile) {
+    firstTile.classList.add('selected');
+    const r = firstTile.querySelector('input[type="radio"]');
+    if (r) r.checked = true;
+    if (btn) { btn.disabled = false; btn.textContent = 'Scan selected photo'; }
+  } else if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Choose a photo to scan';
+  }
+}
+
+function selectGalleryTile(imageId) {
+  const input = document.getElementById('new_file');
+  if (input && input.value) {
+    input.value = '';
+    hasNewFile = false;
+    document.getElementById('unified-dropzone').classList.remove('has-file');
+    document.getElementById('drop-empty').classList.remove('hidden');
+    document.getElementById('drop-preview-wrap').classList.add('hidden');
+  }
+  document.querySelectorAll('.gallery-tile').forEach(t => t.classList.remove('selected'));
+  const tile = document.getElementById('tile-' + imageId);
+  if (tile) {
+    tile.classList.add('selected');
+    const radio = tile.querySelector('input[type="radio"]');
+    if (radio) radio.checked = true;
+  }
+  const btn = document.getElementById('scan-submit-btn');
+  if (btn) { btn.disabled = false; btn.textContent = 'Scan selected photo'; }
+}
+
+// Drag-and-drop highlight support
+const dz = document.getElementById('unified-dropzone');
+if (dz) {
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag-over'); }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag-over'); }));
+  dz.addEventListener('drop', e => {
+    const input = document.getElementById('new_file');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      input.files = e.dataTransfer.files;
+      handleNewFileChosen(input);
+    }
+  });
+}
+
+function toggleScanMode() {
+  const checked = document.querySelector('input[name="mode"]:checked');
+  const mode = checked ? checked.value : 'simple';
+  document.getElementById('mode-card-simple').classList.toggle('selected', mode === 'simple');
+  document.getElementById('mode-card-deep').classList.toggle('selected', mode === 'deep');
+  const cb = document.getElementById('custom-sources-box');
+  if (cb) cb.classList.toggle('hidden', mode !== 'custom');
+}
+
+function updateRankPills() {
+  const checked = document.querySelector('input[name="mpi_ranks"]:checked');
+  const val = checked ? checked.value : '2';
+  ['1', '2', '4'].forEach(k => {
+    const el = document.getElementById('rank-pill-' + k);
+    if (el) el.classList.toggle('selected', k === val);
+  });
+}
+
+function switchHistoryTab(tab) {
+  const isScans = tab === 'scans';
+  document.getElementById('hist-tab-scans').classList.toggle('active', isScans);
+  document.getElementById('hist-tab-vault').classList.toggle('active', !isScans);
+  document.getElementById('hist-pane-scans').classList.toggle('hidden', !isScans);
+  document.getElementById('hist-pane-vault').classList.toggle('hidden', isScans);
+}
+
+function handleUnifiedSubmit() {
+  const form = document.getElementById('main-scan-form');
+  const fileInput = document.getElementById('new_file');
+  if (fileInput && fileInput.files && fileInput.files.length > 0) {
+    form.action = '/upload-and-scan';
+    form.enctype = 'multipart/form-data';
+  } else {
+    form.action = '/scan';
+  }
+  const btn = document.getElementById('scan-submit-btn');
+  const prog = document.getElementById('scan-progress');
+  const progText = document.getElementById('scan-progress-text');
+  if (btn) { btn.disabled = true; btn.textContent = 'Scanning…'; }
+  if (prog && progText) {
+    prog.classList.remove('hidden');
+    progText.textContent = hasNewFile
+      ? 'Step 1/3: Encrypting your photo → Step 2/3: Searching live web → Step 3/3: Checking AI edits…'
+      : 'Searching the web → checking for AI edits → building your Source Report…';
+  }
+  return true;
+}
+
+async function runDirectDeepfakeCheck(imageId, btn) {
+  const box = document.getElementById('direct-df-result');
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Checking…';
+  try {
+    const resp = await fetch('/images/' + encodeURIComponent(imageId) + '/deepfake-check', { method: 'POST' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    const cls = data.is_uncertain ? 'warn' : (data.deepfake_label === 'LIKELY_DEEPFAKE' ? 'err' : 'ok');
+    const verdict = data.is_uncertain ? 'Uncertain — inspect manually' : (data.deepfake_label === 'LIKELY_DEEPFAKE' ? 'Likely AI-Edited' : 'Likely Real Photo');
+    box.className = 'notice ' + cls;
+    box.innerHTML = '<span><strong>' + data.filename + ':</strong> ' + data.deepfake_score + '% — ' + verdict + '</span>' +
+      '<button type="button" class="text-btn muted-btn" onclick="this.parentElement.classList.add(\'hidden\')">Dismiss</button>';
+  } catch (err) {
+    box.className = 'notice err';
+    box.innerHTML = '<span>Check failed: ' + err.message + '</span>';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = orig;
+  }
+}
+</script>
+{% endblock %}
